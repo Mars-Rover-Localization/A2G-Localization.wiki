@@ -56,4 +56,29 @@ nearest_point_index = neigh.kneighbors(np.array([[X, Y]]), 1, return_distance=Fa
 ```
 
 ## Performance Comparison
-We test the above four implementations.The testing environment is
+To perform the test, an image point randomly chosen was transformed to object space coordinate. The program than query the point cloud for this point.
+
+The testing environment is Python 3.9.2; Windows 11 Pro; Intel&reg;Core&trade;i9-10900K CPU; NVIDIA GeForce RTX 3080 GPU; 64 GB RAM.
+
+The testing data is a `.ply` point cloud file containing approximately 19 million points, generating from SFM routine.
+
+The time profiler uses `time.perf_counter()` in Python standard library.
+
+| Method | Time (ms) |
+| --- | --- |
+| Brute Force | 387.2004 |
+| KDTree (building tree then query) | 15782.3263 |
+| KDTree (query only) | 7.0397 |
+| Vectorized | 415.7987 |
+| scipy cdist | 212.5473 |
+
+## Analysis
+* The methods involving calculation in `numpy`, whether using brute force or vectorized approach, have similar and average performance.
+* The method using `cdist()` has a good acceleration comparing to `numpy` implemented methods.
+* The KDTree method spends much time building the tree structure, making it extremely slow for single-point query. However, if the aim is to query multiple (more than approximately 60, in this scenairo) points at a time, it will be the overall fastest method since each query spends only around 7 ms in our test. Hence, our project use this implementation.
+
+## Conclusion
+* For single point query, implementation using `scipy.spatial.distance.cdist()` has the overall best performance
+* For large point set query, implementation using KDTree has a significant edge over all other methods based on KNN algorithm.
+
+There also exists some libraries such as [Faiss](https://github.com/facebookresearch/faiss) as well as some GPU implementation, which will outperform our implementation demonstrated here in ideal conditions. For dependency issues they are not included in this test or project. If you have some better idea about efficient point cloud querying, feel free to contact us.
