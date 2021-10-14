@@ -1,4 +1,3 @@
-# Efficiency Analysis of Querying Large Point-Cloud Data in Python
 ## Description
 To calculate the camera position from corresponding point pairs, we need to obtain the object space coordinate of the corresponding image pixel.
 
