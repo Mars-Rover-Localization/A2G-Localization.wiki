@@ -1,9 +1,10 @@
 <ul>
-  <li>Top level page
+  <li>Blog
     <ul>
       <li>Sub-page</li>
       <li>Sub-page two</li>
     </ul>
   </li>
-  <li>test</li>
+  <li>Docs</li>
+  <li>Start Guide</li>
 </ul>
